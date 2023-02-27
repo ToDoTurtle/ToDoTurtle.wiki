@@ -57,7 +57,7 @@ data class Name(name: String) {
 }
 ```
 And I want to create a PersonMother object for testing purposes, I will delegate the id instantiation to the IdentifierMother object, and the Name instantiation to NameMother.
-That means that, If I need a Person primitives, I will have to delegate the id and name primitives to his own respective mothers too! This means:
+That means that, If I need a Person primitives, I will have to delegate the id and name primitives to his own respective mothers! An example:
 
 ```kotlin
 object PersonMother {
