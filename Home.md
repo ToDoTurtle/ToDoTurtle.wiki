@@ -43,7 +43,39 @@ We'll usually use mothers for encapsulating the creation of different objects, m
 
 1. A mother can only access the attributes of his own Object childs. That means that, if I have:
 ```kotlin
-data class Person(id: Identifier, name: Name)
+data class Person(id: Identifier, name: Name) {
+    // Value object constaints here
+}
+
+data class Identifier(id: String) { 
+    // Value Object constraints here 
+}
+
+
+data class Name(name: String) { 
+    // Value Object constraints here 
+}
+```
+And I want to create a PersonMother object for testing purposes, I will delegate the id instantiation to the IdentifierMother object, and the Name instantiation to NameMother.
+That means that, If I need a Person primitives, I will have to delegate the id and name primitives to his own respective mothers too! This means:
+
+```kotlin
+object PersonMother {
+    fun getPrimitivesFrom(person: Person): PersonPrimitives { // Maybe the person object already has a .toPrimitives() method, but let's suspect that it doesn't
+          return PersonPrimitives(
+                 id = IdentifierMother.getPrimitive(id),
+                 name = NameMother.getPrimitive(name)
+          )
+    } 
+}
+
+object IdentifierMother {
+    fun getPrimitive(id: Identifier) = id.id
+}
+
+object NameMother {
+    fun getPrimitive(name: Name) = name.name
+}
 ```
 
 
