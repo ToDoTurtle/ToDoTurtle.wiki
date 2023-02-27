@@ -17,7 +17,7 @@ The methods, therefore, should be: create(...) , search(...) , change(...) and r
 ## 2. You should think that every package is a different "library" that someone very kind created for us.
 **This means that every package will work with his own primitives as the input of his use case.** That doesn't mean that we're masochists, and we know how the library works internally, and we know that we can't always use the primitive types (since wrapping and unwrapping this kind of objects is a pain).
 
-Therefore, the solution for this is **that every use case has two methods**, one public (which is the one that receives the primitives) and one internal (the one that receives the domain objects).
+Therefore, the solution for this is **that every use case where it makes sense to have different methods, one for primitives and another for domain objects, we'll have two methods**, one public (which is the one that receives the primitives) and one private (the one that receives the domain objects) that can be made internal if someone needed it.
 
 We'll only test the public method (since, normally it will call the internal method), and because the "normal" use is that an external user uses our library. If you use the internal methods you know what are you doing and you know the consequences of every method you are calling.
 
