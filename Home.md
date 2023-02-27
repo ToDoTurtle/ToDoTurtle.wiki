@@ -30,3 +30,9 @@ Try to make everything immutable, because usually mutability makes your code mor
 
 **Changing something means that you are replacing it as a whole** (for example, if I replace my PC means that I am changing everything about the PC [case, motherboard, cpu, etc]), **updating means that you are changing only one part** (for example, replacing only the case of the PC).
 
+## 5. Pull requests
+
+**One pull request fixes one issue**. No more no less. That means that, if you are implementing a feature and you want to refactor a part of another module that isn't related with the issue/feature you are implementing, **do it, BUT ON ANOTHER BRANCH and create a DIFFERENT pull request!**
+
+
+
