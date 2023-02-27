@@ -35,4 +35,16 @@ Try to make everything immutable, because usually mutability makes your code mor
 **One pull request fixes one issue**. No more no less. That means that, if you are implementing a feature and you want to refactor a part of another module that isn't related with the issue/feature you are implementing, **do it, BUT ON ANOTHER BRANCH and create a DIFFERENT pull request!**
 
 
+## 6. Testing and Mothers for test
+
+As we explained on the second statement, we'll only test the primitive types methods.
+
+We'll usually use mothers for encapsulating the creation of different objects, making our test suite more robust and easy to fix when we refactor some core domain objects. Some rules that have to be applied for the mothers objects are:
+
+1. A mother can only access the attributes of his own Object childs. That means that, if I have:
+```kotlin
+data class Person(id: Identifier, name: Name)
+```
+
+
 
