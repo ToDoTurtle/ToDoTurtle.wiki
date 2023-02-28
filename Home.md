@@ -78,5 +78,16 @@ object NameMother {
 }
 ```
 
+## 7. When to encapsulate primitives or not.
+In use cases such as searching for something, usually there's only one parameter needed (the indentifier of the searched object), on those cases usage of an object encapsulating the primitives is not needed and thus a regular primitive type can be used, like this:
 
+```kotlin
+fun search(identifier: String) = repository.search(Identifier(identifier))
+```
+
+When the use case needs more than one parameter, usage of a primitive encapsulating object must be used:
+ 
+```kotlin
+fun create(primitives: DevicePrimitives) = create(Identifier(primitives.id), DeviceName(primitives.name))
+```
 
